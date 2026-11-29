@@ -35,6 +35,19 @@ export class PeopleService {
     return this.peoples().find((people) => people.login.uuid === uuid);
   }
 
+  searchByFirstAndLastName(searchText: string) {
+    return this.peoples().filter((people) => {
+      const name = people.name;
+      const searchWithFirstAndLastName = (name.first + ' ' + name.last).toLocaleLowerCase();
+      const searchWithLasttAndFirstName = (name.last + ' ' + name.first).toLocaleLowerCase();
+      const searchValue = searchText.trim().toLocaleLowerCase();
+      return (
+        searchWithFirstAndLastName.includes(searchValue) ||
+        searchWithLasttAndFirstName.includes(searchValue)
+      );
+    });
+  }
+
   constructor() {
     this.getAll();
   }

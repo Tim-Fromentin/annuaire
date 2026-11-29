@@ -10,3 +10,43 @@
   grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
   gap: 16px;
 }
+
+/* La recherche et les messages prennent toute la ligne de la grille */
+.search,
+.people-list > p {
+  grid-column: 1 / -1;
+}
+
+/* Label et champ côte à côte, alignés verticalement */
+.search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Conteneur de référence pour placer le bouton dans le champ */
+.search-field {
+  position: relative;
+}
+
+/* Champ avec bordure bleue, espace à droite pour le bouton */
+.search-field input {
+  padding: 6px 32px 6px 10px;
+  font-size: 1rem;
+  border: 2px solid #1d6fd6;
+  border-radius: 4px;
+}
+
+/* Bouton ✕ posé à l'intérieur du champ, à droite */
+.search-field button {
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  transform: translateY(-50%);
+  padding: 0 4px;
+  border: none;
+  background: none;
+  color: #1e3a5f;
+  font-weight: 700;
+  cursor: pointer;
+}
