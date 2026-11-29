@@ -1,10 +1,13 @@
-<a [routerLink]="['/personnes', people().login.uuid]" class="people-card">
-  <img [src]="people().picture.large" />
-  <h3>
-    {{ people().name.first }}
-    {{ people().name.last }}
-  </h3>
-  <span>
-    {{ people().location.city }}
-  </span>
-</a>
+<div class="people-card">
+  <button (click)="addFavorite.emit(people())">{{ favorite() ? '★' : '☆' }}</button>
+  <a [routerLink]="['/personnes', people().login.uuid]">
+    <img [src]="people().picture.large" />
+    <h3>
+      {{ people().name.first }}
+      {{ people().name.last }}
+    </h3>
+    <span>
+      {{ people().location.city }}
+    </span>
+  </a>
+</div>

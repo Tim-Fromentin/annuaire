@@ -1,0 +1,17 @@
+<section class="people-list">
+  @if (peopleService.isLoading()) {
+    <p>Chargement de l'annuaire…</p>
+  } @else if (peopleService.errorMessage(); as message) {
+    <p>{{ message }}</p>
+  } @else {
+    @for (people of favorites(); track `${people.login.uuid}-${$index}`) {
+      <app-people-card
+        (addFavorite)="favoriteService.add($event.login.uuid)"
+        [favorite]="favoriteService.isFavorite(people.login.uuid)"
+        [people]="people"
+      />
+    } @empty {
+      <p>Aucune personne ne correspond à ta recherche.</p>
+    }
+  }
+</section>

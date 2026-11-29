@@ -1,6 +1,7 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { PeopleService } from '../../services/people-service.service';
 import { PeopleCard } from '../people-card/people-card';
+import { FavoriteService } from '../../services/favorite-service.service';
 
 @Component({
   imports: [PeopleCard],
@@ -10,6 +11,7 @@ import { PeopleCard } from '../people-card/people-card';
 })
 export class PeoplesList {
   private readonly peopleService = inject(PeopleService);
+  favoriteService = inject(FavoriteService);
   searchText = signal<string>('');
   peoples = computed(() => {
     return this.peopleService.searchByFirstAndLastName(this.searchText());

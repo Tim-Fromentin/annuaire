@@ -1,6 +1,7 @@
-import { Component, input } from '@angular/core';
+import { Component, computed, inject, input, output } from '@angular/core';
 import { People } from '../../models/people.model';
 import { RouterLink } from '@angular/router';
+import { FavoriteService } from '../../services/favorite-service.service';
 
 @Component({
   imports: [RouterLink],
@@ -10,4 +11,7 @@ import { RouterLink } from '@angular/router';
 })
 export class PeopleCard {
   readonly people = input.required<People>();
+
+  favorite = input<boolean>(false);
+  addFavorite = output<People>();
 }
