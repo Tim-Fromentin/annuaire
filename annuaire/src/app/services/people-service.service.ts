@@ -48,6 +48,10 @@ export class PeopleService {
     });
   }
 
+  add(newPeople: People) {
+    this.peoples.update((people) => [newPeople, ...people]);
+  }
+
   constructor() {
     this.getAll();
   }

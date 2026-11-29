@@ -1,0 +1,5 @@
+/* Message d'erreur en rouge, sans la marge par défaut du paragraphe */
+.error {
+  margin: 0;
+  color: #b00020;
+}

@@ -1,4 +1,5 @@
 export type People = {
+  gender: 'male' | 'female' | 'other';
   email: string;
   name: {
     first: string;

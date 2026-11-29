@@ -1,0 +1,41 @@
+/* Marge autour du formulaire, la même que pour la liste et la fiche */
+:host {
+  display: block;
+  padding: 24px 32px;
+}
+
+/* Titre de la page, collé au formulaire */
+h2 {
+  margin: 0 0 16px;
+}
+
+/* Champs empilés les uns sous les autres, largeur limitée */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 360px;
+}
+
+/* Texte du label au-dessus du champ, puis l'erreur en dessous */
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* Champs et liste déroulante : même hauteur et même taille de texte */
+input,
+select {
+  padding: 6px 8px;
+  font-size: 1rem;
+  border: 1px solid #555;
+  border-radius: 2px;
+}
+
+/* Bouton sur toute la largeur, un peu détaché du dernier champ */
+button {
+  margin-top: 12px;
+  padding: 8px;
+  cursor: pointer;
+}

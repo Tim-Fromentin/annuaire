@@ -1,0 +1,55 @@
+<form [formRoot]="peopleForm">
+  <h2>Ajouter un contact</h2>
+  <label for="firstName">
+    Prénom
+    <input type="text" id="firstName" [formField]="peopleForm.name.first" />
+    <app-form-error [field]="peopleForm.name.first()" />
+  </label>
+  <label for="lastName">
+    Nom
+    <input type="text" id="lastName" [formField]="peopleForm.name.last" />
+    <app-form-error [field]="peopleForm.name.last()" />
+  </label>
+  <label for="gender">
+    Genre
+    <select id="gender" [formField]="peopleForm.gender">
+      <option value="male">Homme</option>
+      <option value="female">Femme</option>
+      <option value="other">Autres</option>
+    </select>
+    <app-form-error [field]="peopleForm.gender()" />
+  </label>
+
+  <label for="age">
+    Âge
+    <input type="number" id="age" [formField]="peopleForm.dob.age" />
+    <app-form-error [field]="peopleForm.dob.age()" />
+  </label>
+  <label for="email">
+    Email
+    <input type="email" id="email" [formField]="peopleForm.email" />
+    <app-form-error [field]="peopleForm.email()" />
+  </label>
+  <label for="phone">
+    Téléphone mobile
+    <input type="text" id="phone" [formField]="peopleForm.phone" />
+    <app-form-error [field]="peopleForm.phone()" />
+  </label>
+  <label for="cell">
+    Téléphone fixe
+    <input type="text" id="cell" [formField]="peopleForm.cell" />
+    <app-form-error [field]="peopleForm.cell()" />
+  </label>
+  <label for="city">
+    Ville
+    <input type="text" id="city" [formField]="peopleForm.location.city" />
+    <app-form-error [field]="peopleForm.location.city()" />
+  </label>
+  <label for="country">
+    Pays
+    <input type="text" id="country" [formField]="peopleForm.location.country" />
+    <app-form-error [field]="peopleForm.location.country()" />
+  </label>
+
+  <button type="submit">Ajouter</button>
+</form>
