@@ -1,0 +1,26 @@
+/* Même marge que la page liste */
+:host {
+  display: block;
+  padding: 24px 32px;
+}
+
+/* Même grille de cartes que la page liste */
+.people-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+/* Le titre et les messages prennent toute la ligne de la grille */
+.people-list > h2,
+.people-list > p {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+/* Titre de page en gras, couleur du texte principal */
+.people-list > h2 {
+  margin-top: 8px;
+  font-size: 1.4rem;
+  color: #111827;
+}

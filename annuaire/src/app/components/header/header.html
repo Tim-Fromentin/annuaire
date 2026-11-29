@@ -1,14 +1,8 @@
 <header>
-  <a routerLink="">Annuaire</a>
-  <p>
-    <span>{{ peopleCount() || 0 }} personnes</span>
-  </p>
-  <p>
-    <span>
-      <a routerLink="/favoris">
-
-        {{ favoriteCount() || 0 }} favoris
-      </a>
-    </span>
-  </p>
+  <h1>Annuaire</h1>
+  <p>{{ peopleCount() || 0 }} personnes</p>
+  <nav>
+    <a routerLink="">Annuaire</a>
+    <a routerLink="/favoris">Favoris ({{ favoriteCount() || 0 }})</a>
+  </nav>
 </header>

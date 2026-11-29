@@ -16,3 +16,16 @@ h1 {
 p {
   margin: 0;
 }
+
+/* Liens de navigation côte à côte, sous le compteur */
+nav {
+  display: flex;
+  gap: 16px;
+  margin-top: 8px;
+}
+
+/* Liens blancs soulignés, lisibles sur le fond bleu */
+nav a {
+  color: #ffffff;
+  text-decoration: underline;
+}
